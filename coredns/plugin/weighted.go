@@ -77,6 +77,11 @@ func (w *weightedRRSet) topAddressIndex(address []weightedRR) int {
 		wsum += uint(r.weight)
 	}
 
+	// no record has a positive weight: serve all of them with equal probability
+	if wsum == 0 {
+		return int(w.randUint(uint(len(address))))
+	}
+
 	// Select the first (top) IP
 	sort.Slice(address, func(i, j int) bool {
 		return address[i].weight > address[j].weight

@@ -141,7 +141,7 @@ func (z *Zone) InsertEndpoint(ep *endpoint.Endpoint) error {
 		rrd := rrData{}
 		if wProp, wExists := ep.GetProviderSpecificProperty(v1alpha1.ProviderSpecificWeight); wExists {
 			weight, err := strconv.ParseInt(wProp, 10, 64)
-			if err != nil {
+			if err != nil || weight < 0 {
 				weight = 0
 			}
 			rrd.weight = &weight
